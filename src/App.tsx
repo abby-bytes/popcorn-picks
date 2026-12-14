@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import Home from "./pages/Home";
 import MovieDetail from "./pages/MovieDetail";
+import logo from "./assets/1.png";
 import "./App.css";
 
 export default function App() {
@@ -8,12 +9,14 @@ export default function App() {
     <BrowserRouter>
       <div className="app-shell">
         <header className="site-header">
-          <Link to="/" className="brand-logo">
-            PopcornPicks
-          </Link>
-          <nav className="site-nav">
-            <Link to="/">Home</Link>
-          </nav>
+          <div className="header-inner">
+            <Link to="/" className="brand-logo" aria-label="PopcornPicks Home">
+              <img src={logo} alt="PopcornPicks" className="brand-logo-img" />
+            </Link>
+            <nav className="site-nav" aria-label="Primary Navigation">
+              <Link to="/">Home</Link>
+            </nav>
+          </div>
         </header>
 
         <main className="site-main">

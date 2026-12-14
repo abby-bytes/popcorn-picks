@@ -6,24 +6,40 @@
 
 /* Header & Navbar */
 .site-header {
-  background-color: var(--bg-surface);
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
   border-bottom: 2px solid var(--brand-red);
-  padding: 1rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  padding: 0.9rem 2rem;
   position: sticky;
   top: 0;
-  z-index: 10;
-  box-shadow: 0 2px 10px rgba(50, 23, 23, 0.05);
+  z-index: 20;
+  box-shadow: 0 4px 16px rgba(50, 23, 23, 0.06);
+}
+
+.header-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
 }
 
 .brand-logo {
+  justify-self: start;
   font-family: 'Poppins', sans-serif;
-  font-size: 1.5rem;
+  font-size: 1.55rem;
   font-weight: 800;
   color: var(--brand-red);
   letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.brand-logo-img {
+  height: 90px;
+  width: auto;
+  display: block;
 }
 
 .brand-logo:hover {
@@ -31,18 +47,19 @@
 }
 
 .site-nav {
+  justify-self: center;
   display: flex;
-  gap: 1.5rem;
+  gap: 1rem;
   align-items: center;
 }
 
 .site-nav a {
   font-family: 'Poppins', sans-serif;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: var(--text-primary);
-  padding: 0.35rem 0.75rem;
-  border-radius: 6px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -55,19 +72,44 @@
 .site-main {
   flex: 1;
   width: 100%;
-  max-width: 1120px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 2.25rem 1.5rem;
+  padding: 2.25rem 1.5rem 3rem;
 }
 
-.page-header {
-  margin-bottom: 1.75rem;
+/* Hero Header */
+.hero-banner {
+  background: linear-gradient(135deg, #ffffff 0%, var(--brand-red-soft) 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 1.75rem 2rem;
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 6px 20px rgba(50, 23, 23, 0.04);
 }
 
-.page-header h1 {
-  font-size: 2rem;
+.eyebrow {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
   font-weight: 700;
-  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-red);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.hero-banner h1 {
+  font-size: 2.15rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
 }
 
 .page-subtitle {
@@ -76,31 +118,55 @@
   font-size: 0.98rem;
 }
 
+.hero-stat {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 0.9rem 1.35rem;
+  text-align: center;
+  min-width: 96px;
+}
+
+.hero-stat-number {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--brand-red);
+  line-height: 1.1;
+}
+
+.hero-stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
 /* Movie Cards Grid */
 .movie-grid {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.65rem;
 }
 
 .movie-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 12px rgba(50, 23, 23, 0.05);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  box-shadow: 0 4px 14px rgba(50, 23, 23, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .movie-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   border-color: var(--brand-red);
-  box-shadow: 0 10px 22px rgba(199, 32, 32, 0.12);
+  box-shadow: 0 12px 24px rgba(199, 32, 32, 0.13);
 }
 
 .movie-card-link {
@@ -111,6 +177,7 @@
 }
 
 .movie-poster-wrap {
+  position: relative;
   width: 100%;
   aspect-ratio: 2 / 3;
   background-color: var(--brand-red-soft);
@@ -133,11 +200,25 @@
   font-family: 'Poppins', sans-serif;
   font-weight: 600;
   color: var(--brand-red);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
+}
+
+.score-pill {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  background-color: var(--text-primary);
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
 .movie-card-body {
-  padding: 1rem 1.1rem 1.2rem;
+  padding: 1.05rem 1.15rem 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
@@ -146,11 +227,18 @@
 
 .movie-card-title {
   font-family: 'Poppins', sans-serif;
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--brand-red);
   margin: 0;
   line-height: 1.3;
+}
+
+.movie-score-line {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .movie-badges {
@@ -161,9 +249,9 @@
 }
 
 .badge {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  padding: 0.2rem 0.55rem;
+  padding: 0.2rem 0.58rem;
   border-radius: 999px;
   background-color: var(--brand-red-soft);
   color: var(--brand-red);
@@ -171,33 +259,246 @@
 }
 
 .badge-neutral {
-  background-color: #f6efef;
+  background-color: #f7f0f0;
   color: var(--text-primary);
   border-color: var(--border-subtle);
 }
 
 .movie-director {
   margin: auto 0 0;
-  padding-top: 0.5rem;
-  font-size: 0.85rem;
+  padding-top: 0.55rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
 }
 
-/* Movie Detail Card */
+/* Movie Detail Page */
+.detail-top-bar {
+  margin-bottom: 1.1rem;
+}
+
+.back-link-subtle {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+}
+
+.back-link-subtle:hover {
+  background-color: var(--brand-red-soft);
+  color: var(--brand-red);
+}
+
 .detail-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 2rem;
-  box-shadow: 0 4px 14px rgba(50, 23, 23, 0.05);
+  box-shadow: 0 6px 20px rgba(50, 23, 23, 0.05);
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.detail-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(50, 23, 23, 0.12);
+}
+
+.detail-poster-placeholder {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  background-color: var(--brand-red-soft);
+  border: 1px dashed var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  color: var(--brand-red);
+}
+
+.detail-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.detail-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.detail-score-box {
+  background-color: var(--brand-red-soft);
+  border: 1px solid #f0c2c2;
+  border-radius: 12px;
+  padding: 0.75rem 1.1rem;
+  text-align: right;
+}
+
+.detail-score-value {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--brand-red);
+}
+
+.detail-score-caption {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.detail-badges {
+  margin: 1rem 0 1.25rem;
+}
+
+.detail-meta {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+}
+
+.detail-synopsis h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.detail-synopsis p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* Reviews Section */
+.reviews-section {
+  margin-top: 2.25rem;
+}
+
+.reviews-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.reviews-header h2 {
+  margin: 0;
+  font-size: 1.45rem;
+}
+
+.reviews-count {
+  background-color: var(--brand-red);
+  color: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+.reviews-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.review-card,
+.empty-reviews-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 3px 12px rgba(50, 23, 23, 0.04);
+}
+
+.review-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.critic-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.review-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.review-rating-badge {
+  background-color: var(--brand-red-soft);
+  color: var(--brand-red);
+  border: 1px solid #f3c6c6;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.review-body {
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* Status & Buttons */
+.status-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 2.25rem;
+  text-align: center;
+}
+
+.status-error {
+  border-color: #e6a1a1;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--border-subtle);
+  border-top-color: var(--brand-red);
+  border-radius: 50%;
+  margin: 0 auto 0.75rem;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .back-link {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  margin-top: 1.25rem;
-  padding: 0.55rem 1rem;
+  margin-top: 1.1rem;
+  padding: 0.6rem 1.15rem;
   background-color: var(--brand-red);
   color: #ffffff;
   font-family: 'Poppins', sans-serif;
@@ -217,7 +518,22 @@
   background-color: var(--bg-surface);
   border-top: 1px solid var(--border-subtle);
   text-align: center;
-  padding: 1.15rem;
+  padding: 1.2rem;
   font-size: 0.88rem;
   color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .hero-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-poster-col {
+    max-width: 240px;
+  }
 }

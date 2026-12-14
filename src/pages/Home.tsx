@@ -1,34 +1,26 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
-interface Genre {
-  id: number;
-  genreName: string;
-}
-
-interface AudienceRating {
-  id: number;
-  title: string;
-}
-
-interface Director {
-  id: number;
-  fullName: string;
-}
-
-interface Movie {
-  id: number;
-  title: string;
-  synopsis?: string;
-  runtime?: number;
-  imageUrl?: string;
-  releaseDate?: string;
-  genre?: Genre | null;
-  audienceRating?: AudienceRating | null;
-  director?: Director | null;
-}
+import type { Movie, CriticReview } from "../types";
 
 const API_BASE_URL = "https://localhost:7172";
+
+function getAverageScore(movie: Movie): number | null {
+  if (typeof movie.averageRating === "number") {
+    return Number(movie.averageRating.toFixed(1));
+  }
+  if (typeof movie.averageScore === "number") {
+    return Number(movie.averageScore.toFixed(1));
+  }
+  if (Array.isArray(movie.criticReviews) && movie.criticReviews.length > 0) {
+    const published = movie.criticReviews.filter(
+      (r: CriticReview) => r.isPublished !== false
+    );
+    const pool = published.length > 0 ? published : movie.criticReviews;
+    const sum = pool.reduce((acc, r) => acc + (Number(r.rating) || 0), 0);
+    return Number((sum / pool.length).toFixed(1));
+  }
+  return null;
+}
 
 export default function Home() {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -54,68 +46,111 @@ export default function Home() {
     loadMovies();
   }, []);
 
-  if (loading) return <p>Loading movies...</p>;
-  if (error) return <p>Could not load movies: {error}</p>;
+  if (loading) {
+    return (
+      <div className="status-panel">
+        <div className="spinner" aria-hidden="true" />
+        <p>Loading movies from PopcornPicks...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="status-panel status-error">
+        <h2>Couldn't load movies</h2>
+        <p>{error}</p>
+      </div>
+    );
+  }
 
   return (
     <section>
-      <div className="page-header">
-        <h1>Now Showing</h1>
-        <p className="page-subtitle">
-          Browse curated films and click any title for details.
-        </p>
+      <div className="hero-banner">
+        <div>
+          <span className="eyebrow">Public Screening Guide</span>
+          <h1>Now Showing</h1>
+          <p className="page-subtitle">
+            Explore featured films, critic scores, and published reviews.
+          </p>
+        </div>
+        <div className="hero-stat">
+          <span className="hero-stat-number">{movies.length}</span>
+          <span className="hero-stat-label">
+            {movies.length === 1 ? "Title" : "Titles"}
+          </span>
+        </div>
       </div>
 
       {movies.length === 0 ? (
-        <p>No movies found.</p>
+        <div className="status-panel">
+          <p>No movies available right now.</p>
+        </div>
       ) : (
         <ul className="movie-grid">
-          {movies.map((movie, index) => (
-            <li key={`${movie.id}-${index}`} className="movie-card">
-              <Link to={`/movies/${movie.id}`} className="movie-card-link">
-                <div className="movie-poster-wrap">
-                  {movie.imageUrl ? (
-                    <img
-                      src={movie.imageUrl}
-                      alt={movie.title}
-                      className="movie-poster"
-                      onError={(e) => {
-                        e.currentTarget.style.display = "none";
-                      }}
-                    />
-                  ) : (
-                    <div className="movie-poster-placeholder">No Poster</div>
-                  )}
-                </div>
+          {movies.map((movie) => {
+            const avgScore = getAverageScore(movie);
 
-                <div className="movie-card-body">
-                  <h2 className="movie-card-title">{movie.title}</h2>
+            return (
+              <li key={movie.id} className="movie-card">
+                <Link to={`/movies/${movie.id}`} className="movie-card-link">
+                  <div className="movie-poster-wrap">
+                    {movie.imageUrl ? (
+                      <img
+                        src={movie.imageUrl}
+                        alt={`${movie.title} poster`}
+                        className="movie-poster"
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
+                      />
+                    ) : (
+                      <div className="movie-poster-placeholder">No Poster</div>
+                    )}
 
-                  <div className="movie-badges">
-                    {movie.genre?.genreName && (
-                      <span className="badge">{movie.genre.genreName}</span>
-                    )}
-                    {movie.audienceRating?.title && (
-                      <span className="badge badge-neutral">
-                        {movie.audienceRating.title}
-                      </span>
-                    )}
-                    {movie.runtime && (
-                      <span className="badge badge-neutral">
-                        {movie.runtime} min
-                      </span>
-                    )}
+                    <div className="score-pill">
+                      ★{" "}
+                      {avgScore !== null
+                        ? `${avgScore} / 5`
+                        : "No ratings yet"}
+                    </div>
                   </div>
 
-                  {movie.director?.fullName && (
-                    <p className="movie-director">
-                      Dir. {movie.director.fullName}
+                  <div className="movie-card-body">
+                    <h2 className="movie-card-title">{movie.title}</h2>
+
+                    <p className="movie-score-line">
+                      {avgScore !== null
+                        ? `Avg. Critic Score: ${avgScore} out of 5`
+                        : "Avg. Critic Score: Not yet rated"}
                     </p>
-                  )}
-                </div>
-              </Link>
-            </li>
-          ))}
+
+                    <div className="movie-badges">
+                      {movie.genre?.genreName && (
+                        <span className="badge">{movie.genre.genreName}</span>
+                      )}
+                      {movie.audienceRating?.title && (
+                        <span className="badge badge-neutral">
+                          {movie.audienceRating.title}
+                        </span>
+                      )}
+                      {movie.runtime ? (
+                        <span className="badge badge-neutral">
+                          {movie.runtime} min
+                        </span>
+                      ) : null}
+                    </div>
+
+                    {movie.director?.fullName && (
+                      <p className="movie-director">
+                        Directed by {movie.director.fullName}
+                      </p>
+                    )}
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </section>
